@@ -1065,8 +1065,10 @@ github_label.bind("<Button-1>", lambda e: webbrowser.open("https://github.com/Ef
 
 root.protocol("WM_DELETE_WINDOW", kapat)
 
-# Başlangıç
+#Başlangıç
 temaya_gore_tag_ayarla()
 liste_guncelle()
 bildirim_goster()
 root.mainloop()
+# Copyright (c) 2024 Efe
+# MIT Lisansı altında dağıtılmaktadır.
