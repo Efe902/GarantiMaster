@@ -1,3 +1,5 @@
+# Copyright (c) 2024 Efe902
+# MIT Lisansı altında dağıtılmaktadır.
 """
 GarantiMaster - Garanti Takip Uygulaması
 Farklı satıcıların fatura PDF'lerinden otomatik ürün ve tarih çıkarımı,
@@ -1070,5 +1072,3 @@ temaya_gore_tag_ayarla()
 liste_guncelle()
 bildirim_goster()
 root.mainloop()
-# Copyright (c) 2024 Efe
-# MIT Lisansı altında dağıtılmaktadır.
