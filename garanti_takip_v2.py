@@ -136,6 +136,9 @@ DIL_SOZLUK = {
         "toast_kaydedildi": "✔️ Kayıt başarıyla kaydedildi.",
         "toast_silindi": "🗑️ Kayıt silindi.",
         "uyari_sil": "Kaydı silmek istediğinize emin misiniz?",
+        "uyari_sil_baslik": "Sil",
+        "evet": "Evet",
+        "hayir": "Hayır",
         "uyari_fatura_yok": "Fatura dosyası bulunamadı!",
         "basari_json_dis": "JSON dışa aktarıldı.",
         "basari_csv_dis": "CSV dışa aktarıldı (Excel uyumlu).",
@@ -148,6 +151,19 @@ DIL_SOZLUK = {
         "toplu_yok": "Klasörde hiç PDF dosyası bulunamadı.",
         "status_bar": "Toplam: {} | Yaklaşan: {} ürün",
         "github_link": "🌐 GitHub Proje Sayfası",
+        "suresi_doldu": "Süresi Doldu",
+        "hatali_tarih": "Hatalı Tarih",
+        "goruntule": "👁️ Görüntüle",
+        "yok": "❌ Yok",
+        "treeview_urun": "Ürün",
+        "treeview_baslangic": "Başlangıç",
+        "treeview_bitis": "Bitiş",
+        "treeview_kalan": "Kalan Süre",
+        "treeview_fatura": "Fatura",
+        "menu_duzenle": "✏️ Düzenle",
+        "menu_sil": "🗑️ Sil",
+        "uyari_duzenleme_baslik": "Düzenleme",
+        "uyari_duzenleme": "Düzenlemeden çıkmak istiyor musunuz?\nDeğişiklikler kaydedilmeyecek.",
     },
     "en": {
         "pencere_baslik": "GarantiMaster",
@@ -193,6 +209,9 @@ DIL_SOZLUK = {
         "toast_kaydedildi": "✔️ Product saved successfully.",
         "toast_silindi": "🗑️ Record deleted.",
         "uyari_sil": "Are you sure you want to delete this record?",
+        "uyari_sil_baslik": "Delete",
+        "evet": "Yes",
+        "hayir": "No",
         "uyari_fatura_yok": "Invoice file not found!",
         "basari_json_dis": "JSON exported successfully.",
         "basari_csv_dis": "CSV exported successfully (Excel compatible).",
@@ -205,6 +224,19 @@ DIL_SOZLUK = {
         "toplu_yok": "No PDF files found in the folder.",
         "status_bar": "Total: {} | Approaching: {} products",
         "github_link": "🌐 GitHub Project Page",
+        "suresi_doldu": "Expired",
+        "hatali_tarih": "Invalid Date",
+        "goruntule": "👁️ View",
+        "yok": "❌ None",
+        "treeview_urun": "Product",
+        "treeview_baslangic": "Start",
+        "treeview_bitis": "End",
+        "treeview_kalan": "Remaining",
+        "treeview_fatura": "Invoice",
+        "menu_duzenle": "✏️ Edit",
+        "menu_sil": "🗑️ Delete",
+        "uyari_duzenleme_baslik": "Edit",
+        "uyari_duzenleme": "Do you want to cancel editing?\nChanges will not be saved.",
     }
 }
 
@@ -240,7 +272,6 @@ except:
 # ===================== YARDIMCI FONKSİYONLAR =====================
 def temaya_gore_tag_ayarla():
     tema = root.style.theme_use()
-    # 3 tema için de uygun renkler
     if tema == "cyborg":
         bitti_bg, bitti_fg = '#d9534f', 'white'
         azaldi_bg, azaldi_fg = '#f0ad4e', 'black'
@@ -308,8 +339,8 @@ def ozel_soru(baslik, mesaj):
         global cevabim
         cevabim = True
         pencere.destroy()
-    tb.Button(btn_frame, text="Evet", command=evet, bootstyle="danger").pack(side=LEFT, padx=10)
-    tb.Button(btn_frame, text="Hayır", command=pencere.destroy, bootstyle="secondary").pack(side=LEFT, padx=10)
+    tb.Button(btn_frame, text=tr("evet"), command=evet, bootstyle="danger").pack(side=LEFT, padx=10)
+    tb.Button(btn_frame, text=tr("hayir"), command=pencere.destroy, bootstyle="secondary").pack(side=LEFT, padx=10)
     pencere.wait_window(pencere)
     return cevabim
 
@@ -318,6 +349,27 @@ def goster_toast(mesaj, sure=3000):
     toast.place(relx=1.0, rely=1.0, anchor="se", x=-20, y=-40)
     toast.lift()
     root.after(sure, toast.destroy)
+
+def duzenleme_iptal():
+    """Düzenleme modundan çıkar, formu sıfırlar."""
+    global duzenleme_id, secilen_fatura_yolu
+    duzenleme_id = None
+    secilen_fatura_yolu = ""
+    entry_urun.delete(0, END)
+    entry_tarih.delete(0, END)
+    entry_ay.delete(0, END)
+    btn_kaydet.config(text=tr("urun_kaydet"))
+    lbl_durum.config(text="")
+
+def sekme_degisim(event):
+    """Notebook sekmesi değiştiğinde düzenleme modunu kontrol eder."""
+    if duzenleme_id is None:
+        return
+    if notebook.select() != str(tab1):
+        if ozel_soru(tr("uyari_duzenleme_baslik"), tr("uyari_duzenleme")):
+            duzenleme_iptal()
+        else:
+            notebook.select(tab1)
 
 # ===================== YEDEKLEME =====================
 def yedek_json_disa_aktar():
@@ -470,6 +522,15 @@ def arayuz_guncelle():
     dil_kart.config(text=tr("dil_baslik"))
     lbl_dil_sec.config(text=tr("dil_sec"))
     github_label.config(text=tr("github_link"))
+    
+    menu.entryconfigure(0, label=tr("menu_duzenle"))
+    menu.entryconfigure(1, label=tr("menu_sil"))
+    
+    tree.heading('Urun', text=tr("treeview_urun"))
+    tree.heading('Tarih', text=tr("treeview_baslangic"))
+    tree.heading('Bitis', text=tr("treeview_bitis"))
+    tree.heading('Kalan', text=tr("treeview_kalan"))
+    tree.heading('Fatura_Goster', text=tr("treeview_fatura"))
 
 # ===================== TOPLU FATURA YÜKLEME =====================
 def toplu_fatura_yukle():
@@ -751,7 +812,7 @@ def sil():
     secilen = tree.selection()
     if not secilen: return
     vals = tree.item(secilen[0])['values']
-    if ozel_soru("Sil", tr("uyari_sil")):
+    if ozel_soru(tr("uyari_sil_baslik"), tr("uyari_sil")):
         with get_db() as conn:
             conn.execute("DELETE FROM garantiler WHERE id=?", (vals[0],))
         if vals[7] and os.path.exists(vals[7]):
@@ -809,27 +870,27 @@ def liste_guncelle(event=None):
     yakin = 0
     for i, row in enumerate(rows):
         fatura_yol = row[4]
-        fatura_ikon = "👁️ Görüntüle" if fatura_yol and os.path.exists(fatura_yol) else "❌ Yok"
+        fatura_ikon = tr("goruntule") if fatura_yol and os.path.exists(fatura_yol) else tr("yok")
         try:
             bitis_dt = datetime.strptime(row[3], "%d.%m.%Y")
             kalan_gun = (bitis_dt - bugun).days
             if kalan_gun < 0:
-                metin = "Süresi Doldu"
+                metin = tr("suresi_doldu")
                 tag = "bitti"
                 kalan_sayi = -1
             else:
                 y, artan = divmod(kalan_gun, 365)
                 a, g = divmod(artan, 30)
                 parcalar = []
-                if y: parcalar.append(f"{y} Yıl")
-                if a: parcalar.append(f"{a} Ay")
-                if g or not parcalar: parcalar.append(f"{g} Gün")
+                if y: parcalar.append(f"{y} Yıl" if SECILI_DIL == "tr" else f"{y} Year(s)")
+                if a: parcalar.append(f"{a} Ay" if SECILI_DIL == "tr" else f"{a} Month(s)")
+                if g or not parcalar: parcalar.append(f"{g} Gün" if SECILI_DIL == "tr" else f"{g} Day(s)")
                 metin = " ".join(parcalar)
                 kalan_sayi = kalan_gun
                 tag = "azaldi" if kalan_gun <= 30 else ""
                 if tag: yakin += 1
         except:
-            metin = "Hatalı Tarih"
+            metin = tr("hatali_tarih")
             tag = "hatali_veri"
             kalan_sayi = -2
         tree.insert("", END, iid=row[0],
@@ -862,7 +923,12 @@ def sort_column(tv, col, reverse):
     l.sort(key=sort_key, reverse=reverse)
     for idx, (_, k) in enumerate(l):
         tv.move(k, "", idx)
-    baslik = {'Urun': 'Ürün', 'Tarih': 'Başlangıç', 'Bitis': 'Bitiş', 'Kalan': 'Kalan Süre'}
+    baslik = {
+        'Urun': tr("treeview_urun"),
+        'Tarih': tr("treeview_baslangic"),
+        'Bitis': tr("treeview_bitis"),
+        'Kalan': tr("treeview_kalan")
+    }
     if mevcut_siralama["sutun"] and mevcut_siralama["sutun"] in baslik:
         tv.heading(mevcut_siralama["sutun"], text=baslik[mevcut_siralama["sutun"]])
     ok = " ▼" if reverse else " ▲"
@@ -894,6 +960,9 @@ tab3 = tb.Frame(notebook)
 notebook.add(tab1, text=tr("tab_ekle"))
 notebook.add(tab2, text=tr("tab_liste"))
 notebook.add(tab3, text=tr("tab_ayarlar"))
+
+# Düzenleme uyarısı için notebook olayını bağla
+notebook.bind("<<NotebookTabChanged>>", sekme_degisim)
 
 # ----- TAB 1: Form -----
 center = tb.Frame(tab1)
@@ -955,7 +1024,7 @@ entry_arama.pack(side=LEFT, padx=5)
 entry_arama.bind("<KeyRelease>", liste_guncelle)
 
 tree = tb.Treeview(tab2, columns=('ID','No','Urun','Tarih','Bitis','Kalan','Fatura_Goster','Fatura_Yol','Kalan_Gun'), show='headings')
-for c, metin in [('ID','ID'),('No','No'),('Urun','Ürün'),('Tarih','Başlangıç'),('Bitis','Bitiş'),('Kalan','Kalan Süre'),('Fatura_Goster','Fatura'),('Fatura_Yol','GizliYol'),('Kalan_Gun','GizliGün')]:
+for c, metin in [('ID','ID'),('No','No'),('Urun', tr("treeview_urun")),('Tarih', tr("treeview_baslangic")),('Bitis', tr("treeview_bitis")),('Kalan', tr("treeview_kalan")),('Fatura_Goster', tr("treeview_fatura")),('Fatura_Yol','GizliYol'),('Kalan_Gun','GizliGün')]:
     tree.heading(c, text=metin)
     if c in ['Urun','Tarih','Bitis','Kalan']:
         tree.heading(c, command=lambda _c=c: sort_column(tree, _c, False))
@@ -972,8 +1041,8 @@ tree.pack(expand=True, fill=BOTH, pady=10)
 tree.bind("<Double-1>", fatura_ac)
 
 menu = tk.Menu(root, tearoff=0)
-menu.add_command(label="✏️ Düzenle", command=kayit_duzenle)
-menu.add_command(label="🗑️ Sil", command=sil)
+menu.add_command(label=tr("menu_duzenle"), command=kayit_duzenle)
+menu.add_command(label=tr("menu_sil"), command=sil)
 tree.bind("<Button-3>", sag_tik_menu)
 
 # ----- TAB 3: Ayarlar (Scroll + MouseWheel) -----
