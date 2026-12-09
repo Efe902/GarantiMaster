@@ -1,66 +1,90 @@
-# 🛡️ GarantiMaster | Warranty Tracker
+<div align="center">
 
-**TR:** Satın aldığınız ürünlerin garanti sürelerini takip etmenizi sağlayan, tamamen çevrimdışı çalışan, hafif ve modern bir masaüstü uygulaması.  
-**EN:** A completely offline, lightweight, and modern desktop application that helps you track the warranty periods of your purchased products.
+<img src="icon.ico" width="80" alt="GarantiMaster">
 
----
+🛡️ GarantiMaster
 
-## ✨ Özellikler | Features
+Çevrimdışı Garanti Takip Uygulaması | Offline Warranty Tracker
 
-| Özellik (TR) | Feature (EN) |
-|-------------|-------------|
-| 📄 **Akıllı Fatura Okuma:** e‑Arşiv, Trendyol, Amazon, Hepsiburada gibi birçok fatura formatından ürün adı ve tarihi otomatik olarak çıkarır. | 📄 **Smart Invoice Reader:** Automatically extracts product name and date from many invoice formats (e‑Archive, Trendyol, Amazon, Hepsiburada). |
-| 📊 **Özet Paneli (Dashboard):** Toplam, süresi dolmuş, yaklaşan ve aktif garanti sayılarını anlık gösterir. | 📊 **Dashboard:** Displays total, expired, approaching, and active warranty counts in real time. |
-| 📁 **Toplu Fatura Yükleme:** Bir klasördeki tüm PDF'leri tek seferde işleyip kaydeder. | 📁 **Batch Import:** Processes all PDFs in a folder at once and saves them. |
-| 💾 **Yedekleme & Geri Yükleme:** JSON, CSV veya ZIP formatında dışa aktarma ve geri yükleme. | 💾 **Backup & Restore:** Export and restore in JSON, CSV, or ZIP formats. |
-| 🔔 **Bildirimler:** Program açılışında yaklaşan garantileri hatırlatır (isteğe bağlı). | 🔔 **Notifications:** Reminds you of expiring warranties on startup (optional). |
-| 🌐 **Çoklu Dil Desteği:** Türkçe ve İngilizce arayüz. | 🌐 **Multi-language Support:** Turkish and English interface. |
-| 🎨 **Tema Desteği:** Cyborg, Darkly, Litera olmak üzere 3 tema. | 🎨 **Theme Support:** 3 themes: Cyborg, Darkly, Litera. |
-| 🧳 **Taşınabilir Mod:** `portable.txt` ile verileri exe'nin yanında taşıyabilirsiniz. | 🧳 **Portable Mode:** Keep data next to the exe with `portable.txt`. |
-| 🔍 **Arama & Sıralama:** Ürün adı, başlangıç ve bitiş tarihine göre arama ve sıralama. | 🔍 **Search & Sort:** Search and sort by product name, start and end dates. |
-| ⚙️ **Düzenleme & Silme:** Sağ tık menüsü ile kayıtları düzenleyebilir veya silebilirsiniz. | ⚙️ **Edit & Delete:** Edit or delete records via right-click menu. |
-| 🖱️ **Çift Tıkla Faturayı Aç:** Listeden ilgili ürüne çift tıklayarak faturayı görüntüleyin. | 🖱️ **Double-click to Open Invoice:** Double-click a product to view its invoice PDF. |
+Release (https://github.com/Efe902/GarantiMaster/releases/latest)
+License (LICENSE)
+Python (https://www.python.org/)
+Platform (https://github.com/Efe902/GarantiMaster/releases/latest)
 
----
+TR: Satın aldığınız ürünlerin garanti sürelerini takip etmenizi sağlayan, tamamen çevrimdışı çalışan, hafif ve modern bir masaüstü uygulaması.
 
-## 🚀 Kurulum ve Çalıştırma | Installation & Usage
+EN: A completely offline, lightweight and modern desktop application that helps you track the warranty periods of your purchased products.
 
-### Yöntem 1: Exe Olarak Kullanım | Method 1: Use as Exe (Recommended)
-1. **TR:** [Releases](https://github.com/Efe902/GarantiMaster/releases) sayfasından `GarantiMaster.exe` dosyasını indirin.  
-   **EN:** Download `GarantiMaster.exe` from the [Releases](https://github.com/Efe902/GarantiMaster/releases) page.
-2. **TR:** Çift tıklayarak çalıştırın.  
-   **EN:** Double-click to run.
-3. **TR:** **Taşınabilir mod** için: Exe'nin yanına boş bir `portable.txt` dosyası oluşturun.  
-   **EN:** **Portable mode:** Create an empty `portable.txt` next to the exe.
+⬇️ Windows için indir / Download for Windows (https://github.com/Efe902/GarantiMaster/releases/latest)
 
-Yöntem 2: Kaynak Koddan Çalıştırma | Method 2: Run from Source
-TR: Python 3.8 veya üzeri yüklü olmalıdır.
-EN: Python 3.8 or higher is required.
-TR: Projeyi klonlayın ve bağımlılıkları kurun:
-EN: Clone the project and install dependencies:
-Bash
+</div>
 
-Copy
+✨ Özellikler | Features
+
+	Özellik (TR)	Feature (EN)
+:--:	---	---
+📄	Akıllı Fatura Okuma: e-Arşiv, Trendyol, Amazon, Hepsiburada gibi birçok fatura formatından ürün adını ve tarihi otomatik çıkarır.	Smart Invoice Reader: Automatically extracts product name and date from many invoice formats.
+📊	Özet Paneli: Toplam, süresi dolmuş, yaklaşan ve aktif garanti sayılarını anlık gösterir.	Dashboard: Shows total, expired, approaching and active warranty counts in real time.
+📁	Toplu Fatura Yükleme: Bir klasördeki tüm PDF'leri tek seferde işler.	Batch Import: Processes all PDFs in a folder at once.
+💾	Yedekleme & Geri Yükleme: JSON, CSV veya ZIP olarak dışa aktarma ve geri yükleme.	Backup & Restore: Export and restore as JSON, CSV or ZIP.
+🔔	Bildirimler: Program açılışında yaklaşan garantileri hatırlatır.	Notifications: Reminds you of expiring warranties on startup.
+🌐	Çoklu Dil: Türkçe ve İngilizce arayüz.	Multi-language: Turkish and English interface.
+🎨	Tema Desteği: Cyborg, Darkly ve Litera temaları.	Themes: Cyborg, Darkly and Litera.
+🧳	Taşınabilir Mod: portable.txt ile verileri exe'nin yanında taşıyın.	Portable Mode: Keep data next to the exe with portable.txt.
+🔍	Arama & Sıralama: Ürün adı ve tarihlere göre arama ve sıralama.	Search & Sort: Search and sort by product name and dates.
+⚙️	Düzenleme & Silme: Sağ tık menüsü ile kayıtları yönetin.	Edit & Delete: Manage records via the right-click menu.
+🖱️	Çift Tıkla Aç: Listeden ürüne çift tıklayarak faturasını açın.	Double-click to Open: Open the invoice PDF by double-clicking a record.
+
+🚀 Kurulum | Installation
+
+Yöntem 1: EXE ile kullanım (önerilen) | Method 1: Use the EXE (recommended)
+
+1. TR: Releases (https://github.com/Efe902/GarantiMaster/releases/latest) sayfasından GarantiMaster.exe dosyasını indirin.
+   EN: Download GarantiMaster.exe from the Releases (https://github.com/Efe902/GarantiMaster/releases/latest) page.
+2. TR: Çift tıklayarak çalıştırın. Kurulum gerekmez.
+   EN: Double-click to run. No installation required.
+3. TR: Taşınabilir mod için exe'nin yanına boş bir portable.txt oluşturun.
+   EN: For portable mode, create an empty portable.txt next to the exe.
+
+TR: Windows SmartScreen uyarı verirse Ek bilgi → Yine de çalıştır seçin. Uygulama imzalı olmadığı için bu uyarı normaldir.
+EN: If Windows SmartScreen warns you, choose More info → Run anyway. This is expected because the app is not code-signed.
+
+Yöntem 2: Kaynak koddan çalıştırma | Method 2: Run from source
+
+TR: Python 3.8 veya üzeri gereklidir. EN: Python 3.8 or higher is required.
+
 git clone https://github.com/Efe902/GarantiMaster.git
 cd GarantiMaster
 pip install -r requirements.txt
-TR: Uygulamayı başlatın:
-EN: Run the application:
-Bash
-
-Copy
 python garanti_master.py
-TR: Kendi EXE dosyanızı oluşturmak için:
-EN: To build your own EXE:
-Bash
 
-Copy
+TR: Kendi EXE dosyanızı oluşturmak için: EN: To build your own EXE:
+
 pyinstaller --noconfirm --clean GarantiMaster.spec
-TR: Çıktı dist/GarantiMaster.exe konumunda oluşur.
-EN: The output is created at dist/GarantiMaster.exe.
 
-   git clone https://github.com/Efe902/GarantiMaster.git
-   cd GarantiMaster
+TR: Çıktı dist/GarantiMaster.exe konumunda oluşur. EN: The output is created at dist/GarantiMaster.exe.
 
-   # Copyright (c) 2024 Efe902
-# MIT Lisansı altında dağıtılmaktadır.
+🔒 Gizlilik | Privacy
+
+TR: GarantiMaster tamamen çevrimdışı çalışır. Faturalarınız ve kayıtlarınız yalnızca kendi bilgisayarınızda saklanır, hiçbir sunucuya gönderilmez, internet bağlantısı gerektirmez.
+
+EN: GarantiMaster works completely offline. Your invoices and records are stored only on your own computer, are never sent to any server, and no internet connection is required.
+
+🗺️ Yol Haritası | Roadmap
+
+• TR: Ayarlanabilir bildirim süresi (7/15/30/60 gün) · EN: Configurable reminder period
+• TR: Satıcı, kategori ve not alanları · EN: Seller, category and note fields
+• TR: Gelişmiş fatura okuyucu · EN: Improved invoice reader
+• TR: Çok ürünlü fatura desteği · EN: Multi-product invoice support
+
+🤝 Katkı | Contributing
+
+TR: Hata bildirimi ve öneriler için Issues (https://github.com/Efe902/GarantiMaster/issues) bölümünü kullanabilirsiniz.
+EN: Please use the Issues (https://github.com/Efe902/GarantiMaster/issues) page for bug reports and suggestions.
+
+📄 Lisans | License
+
+Copyright © 2024 Efe902
+
+TR: MIT Lisansı altında dağıtılmaktadır. Ayrıntılar için LICENSE (LICENSE) dosyasına bakın.
+EN: Distributed under the MIT License. See LICENSE (LICENSE) for details.
