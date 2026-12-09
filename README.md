@@ -33,12 +33,32 @@
 3. **TR:** **Taşınabilir mod** için: Exe'nin yanına boş bir `portable.txt` dosyası oluşturun.  
    **EN:** **Portable mode:** Create an empty `portable.txt` next to the exe.
 
-### Yöntem 2: Kaynak Koddan Çalıştırma | Method 2: Run from Source
-1. **TR:** Python 3.8 veya üzeri yüklü olmalıdır.  
-   **EN:** Python 3.8 or higher is required.
-2. **TR:** Projeyi klonlayın:  
-   **EN:** Clone the project:
-   ```bash
+Yöntem 2: Kaynak Koddan Çalıştırma | Method 2: Run from Source
+TR: Python 3.8 veya üzeri yüklü olmalıdır.
+EN: Python 3.8 or higher is required.
+TR: Projeyi klonlayın ve bağımlılıkları kurun:
+EN: Clone the project and install dependencies:
+Bash
+
+Copy
+git clone https://github.com/Efe902/GarantiMaster.git
+cd GarantiMaster
+pip install -r requirements.txt
+TR: Uygulamayı başlatın:
+EN: Run the application:
+Bash
+
+Copy
+python garanti_master.py
+TR: Kendi EXE dosyanızı oluşturmak için:
+EN: To build your own EXE:
+Bash
+
+Copy
+pyinstaller --noconfirm --clean GarantiMaster.spec
+TR: Çıktı dist/GarantiMaster.exe konumunda oluşur.
+EN: The output is created at dist/GarantiMaster.exe.
+
    git clone https://github.com/Efe902/GarantiMaster.git
    cd GarantiMaster
 
