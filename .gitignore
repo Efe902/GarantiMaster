@@ -1,0 +1,8 @@
+﻿build/
+dist/
+pycache/
+*.exe
+*.db
+faturalar/
+*.spec.bak
+garanti_master_yedek.py
